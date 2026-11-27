@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+
+# Java and Maven
+target/
+*.class
+
+# React
+node_modules/
+dist/
+
+# VS Code
+.vscode/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+# Local relational database files
+backend/data/
+*.mv.db
+*.trace.db
+
+# Python virtual environment (Lizard)
+.venv/
+
+

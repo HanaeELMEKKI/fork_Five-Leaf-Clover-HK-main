@@ -1,0 +1,56 @@
+x-demo:
+  web: frontend
+  port: 80
+
+services:
+  frontend:
+    image: ghcr.io/your-team/five-leaf-clover-hk-frontend:placeholder
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:80/ || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+
+  backend:
+    image: ghcr.io/your-team/five-leaf-clover-hk-backend:placeholder
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: supabase
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/careeats
+      SPRING_DATASOURCE_USERNAME: careeats
+      SPRING_DATASOURCE_PASSWORD: demo-password
+      CAREEATS_MIGRATION_USERNAME: careeats
+      CAREEATS_MIGRATION_PASSWORD: demo-password
+      CAREEATS_MIGRATE: "true"
+      CAREEATS_SEED_ENABLED: "true"
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
+      JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=50
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/8080'"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+      start_period: 10s
+
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: careeats
+      POSTGRES_USER: careeats
+      POSTGRES_PASSWORD: demo-password
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U careeats -d careeats"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  dbdata:
