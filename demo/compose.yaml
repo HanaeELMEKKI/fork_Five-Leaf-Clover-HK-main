@@ -4,7 +4,7 @@ x-demo:
 
 services:
   frontend:
-    image: ghcr.io/your-team/five-leaf-clover-hk-frontend:placeholder
+    image: ghcr.io/hanaeelmekki/fork_five-leaf-clover-hk-main-frontend:89b09e4f0ae13bae5fe1df2b15f87c1a728de688
     depends_on:
       backend:
         condition: service_healthy
@@ -16,7 +16,7 @@ services:
       start_period: 10s
 
   backend:
-    image: ghcr.io/your-team/five-leaf-clover-hk-backend:placeholder
+    image: ghcr.io/hanaeelmekki/fork_five-leaf-clover-hk-main-backend:89b09e4f0ae13bae5fe1df2b15f87c1a728de688
     depends_on:
       db:
         condition: service_healthy
